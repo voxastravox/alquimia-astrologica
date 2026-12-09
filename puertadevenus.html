@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puerta de Venus · Templo-escuela-laboratorio de Astrología Corporeizada</title>
+<meta name="description" content="Puerta de Venus: membresía anual de Astrología Corporeizada. Anotate en la lista de espera, que abre el 21 de diciembre de 2026.">
+
+<!-- ========== TIPOGRAFÍAS (las mismas de voxastravox.com) ==========
+     Cinzel = títulos · Great Vibes = frases poéticas · Skranji = detalles y botones
+     Cormorant Garamond = texto corrido (única tipografía agregada, para leer cómodo). Cambiala en --f-texto si querés. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Skranji:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+
+<style>
+/* ========== 1. VARIABLES DE COLOR Y DISEÑO (cambiá colores acá) ========== */
+:root{
+  --ciruela-noche:#22091d;   /* fondo oscuro principal */
+  --ciruela:#3a1431;
+  --vino:#5c1a33;
+  --borgona:#7a2440;
+  --malva:#a2849a;
+  --rosa-antiguo:#d3aaa8;
+  --marfil:#f4eadd;          /* fondo claro */
+  --champan:#e7d4b4;
+  --oro:#b9985a;             /* oro viejo */
+  --f-titulo:'Cinzel',serif;
+  --f-poetica:'Great Vibes',cursive;
+  --f-detalle:'Skranji',cursive;
+  --f-texto:'Cormorant Garamond',Georgia,serif;
+  --ancho:62rem;
+}
+
+/* ========== 2. ESTILOS GENERALES ========== */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ciruela-noche);color:var(--champan);font-family:var(--f-texto);font-size:1.28rem;line-height:1.65}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--oro);outline-offset:4px}
+.skip{position:absolute;left:-999px;top:0;background:var(--marfil);color:var(--ciruela-noche);padding:.6rem 1rem;z-index:50}
+.skip:focus{left:0}
+section{padding:6rem 1.5rem;position:relative}
+.wrap{max-width:var(--ancho);margin:0 auto}
+.narrow{max-width:40rem;margin:0 auto}
+h1,h2,h3{font-family:var(--f-titulo);font-weight:400;line-height:1.2;color:var(--marfil)}
+h2{font-size:clamp(1.7rem,4.6vw,2.7rem);margin-bottom:1.6rem;letter-spacing:.03em}
+h3{font-size:1.15rem;letter-spacing:.05em;color:var(--oro);margin-bottom:.4rem}
+p+p{margin-top:1.1rem}
+.poema{font-family:var(--f-poetica);font-size:clamp(2.3rem,7vw,4.2rem);line-height:1.15;color:var(--rosa-antiguo);font-weight:400}
+.claro{background:var(--marfil);color:#3b2434}
+.claro h2,.claro h3{color:var(--vino)}
+.claro h3{color:var(--borgona)}
+.claro .poema{color:var(--borgona)}
+.vino{background:linear-gradient(180deg,var(--ciruela) 0%,var(--vino) 100%)}
+.filete{display:block;width:5rem;height:1px;background:var(--oro);margin:0 auto 2rem;position:relative}
+.filete::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;background:var(--oro);transform:translateX(-50%) rotate(45deg)}
+.centro{text-align:center}
+
+/* Botón: todos los CTA apuntan a #lista-de-espera */
+.btn{display:inline-block;font-family:var(--f-detalle);font-size:1.05rem;letter-spacing:.06em;text-decoration:none;color:var(--ciruela-noche);background:var(--champan);border:1px solid var(--oro);padding:1rem 2rem;border-radius:2px;transition:background .3s,color .3s;cursor:pointer}
+.btn:hover{background:var(--oro);color:var(--ciruela-noche)}
+.claro .btn{background:var(--vino);color:var(--marfil)}
+.claro .btn:hover{background:var(--borgona)}
+
+/* ========== 3. CABECERA CON LOGO DE VOX ASTRA ========== */
+.cab{position:absolute;top:0;left:0;right:0;padding:1.4rem 1.5rem;display:flex;justify-content:center;z-index:5}
+.cab a{display:inline-flex;align-items:center;gap:.7rem;text-decoration:none}
+/* LOGO: subí tu archivo a images/logo-vox-astra.png (o cambiá la ruta acá abajo). Si no existe, se muestra el nombre escrito. */
+.cab img{height:3.2rem;width:auto}
+.cab .nombre{font-family:var(--f-poetica);font-size:2rem;color:var(--champan)}
+
+/* ========== 4. HERO ========== */
+.hero{min-height:100svh;display:grid;place-items:center;text-align:center;padding-top:7rem;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 38%,#4a1a3c 0%,var(--ciruela) 45%,var(--ciruela-noche) 100%)}
+.hero .carta{width:min(30rem,88vw);margin:0 auto 1.5rem;display:block;color:var(--oro)}
+.hero h1{font-size:clamp(2.1rem,7.5vw,4.6rem);letter-spacing:.14em;margin-bottom:.8rem}
+.hero .sub{font-family:var(--f-detalle);color:var(--malva);font-size:1rem;letter-spacing:.05em;margin-bottom:1.6rem}
+.hero .frase{font-family:var(--f-poetica);font-size:clamp(1.8rem,5vw,2.9rem);color:var(--rosa-antiguo);margin-bottom:1.4rem;line-height:1.2}
+.hero p.intro{max-width:34rem;margin:0 auto 2.2rem}
+.estrellas{position:absolute;inset:0;pointer-events:none}
+.estrellas i{position:absolute;width:2px;height:2px;border-radius:50%;background:var(--champan);opacity:.15;animation:titila 6s ease-in-out infinite}
+@keyframes titila{50%{opacity:.85}}
+.orbita{transform-origin:200px 200px;animation:gira 240s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+/* ========== 5. SECCIONES DE CONTENIDO ========== */
+.dos{display:grid;gap:3rem;align-items:center}
+.cita{border-left:1px solid var(--oro);padding-left:1.4rem;font-style:italic;font-size:1.4rem;color:var(--marfil)}
+.claro .cita{color:var(--vino)}
+
+.capacidades{list-style:none;display:grid;gap:1.6rem;margin:2.5rem 0}
+.capacidades li{padding-top:1rem;border-top:1px solid rgba(185,152,90,.45)}
+.claro .capacidades li{border-top-color:rgba(122,36,64,.35)}
+
+/* Recorrido mensual: lista editorial, no tarjetas */
+.viaje{list-style:none;margin-top:2.5rem}
+.viaje li{display:grid;grid-template-columns:3rem 1fr;gap:1rem;padding:1.5rem 0;border-bottom:1px solid rgba(185,152,90,.3)}
+.viaje svg{width:2.4rem;height:2.4rem;color:var(--oro)}
+
+/* Fechas */
+.fechas{display:grid;gap:2rem;margin:2.5rem 0}
+.fecha{text-align:center;padding:1.8rem 1rem;border:1px solid rgba(185,152,90,.5)}
+.fecha b{display:block;font-family:var(--f-titulo);font-weight:400;font-size:1.5rem;color:var(--marfil);margin:.3rem 0}
+
+/* Membresía */
+.precio{display:grid;gap:1.5rem;margin:2rem 0}
+.precio div{padding:1.6rem;border:1px solid rgba(122,36,64,.4);text-align:center}
+.precio b{display:block;font-family:var(--f-titulo);font-weight:400;font-size:2.2rem;color:var(--borgona)}
+.lista{list-style:none}
+.lista li{padding:.55rem 0 .55rem 1.6rem;position:relative}
+.lista li::before{content:"";position:absolute;left:0;top:1.15rem;width:6px;height:6px;background:var(--oro);transform:rotate(45deg)}
+
+/* FAQ */
+details{border-bottom:1px solid rgba(185,152,90,.35);padding:1.1rem 0}
+summary{cursor:pointer;font-family:var(--f-titulo);font-size:1.05rem;color:var(--marfil);list-style:none}
+summary::-webkit-details-marker{display:none}
+details[open] summary{color:var(--oro)}
+details p{margin-top:.8rem}
+
+/* ========== 6. FORMULARIO ========== */
+.form{max-width:30rem;margin:2rem auto 0;text-align:left}
+.form label{display:block;font-family:var(--f-detalle);font-size:.95rem;margin:1.2rem 0 .4rem;color:var(--champan)}
+.form input{width:100%;font:inherit;font-size:1.15rem;color:var(--marfil);background:rgba(244,234,221,.07);border:1px solid var(--malva);padding:.85rem 1rem;border-radius:2px}
+.form input:focus{border-color:var(--oro)}
+.form .btn{width:100%;margin-top:1.8rem}
+#estado{margin-top:1rem;min-height:1.6rem;text-align:center;font-size:1.05rem}
+.fin{background:radial-gradient(ellipse at 50% 0%,#4a1a3c,var(--ciruela-noche) 70%)}
+footer{padding:3rem 1.5rem;text-align:center;font-size:1rem;color:var(--malva);background:var(--ciruela-noche)}
+footer .nombre{font-family:var(--f-poetica);font-size:1.8rem;color:var(--champan);display:block}
+
+/* ========== 7. RESPONSIVE ========== */
+@media(min-width:48rem){
+  section{padding:8rem 2rem}
+  .dos{grid-template-columns:1fr 1fr;gap:5rem}
+  .fechas,.precio{grid-template-columns:repeat(3,1fr)}
+  .precio{grid-template-columns:1fr 1fr}
+  .capacidades{grid-template-columns:1fr 1fr;gap:2rem 3rem}
+}
+
+/* ========== 8. ANIMACIONES (se apagan con movimiento reducido) ========== */
+.rev{opacity:0;transform:translateY(14px);transition:opacity 1.1s ease,transform 1.1s ease}
+.rev.ver{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  .estrellas i,.orbita{animation:none}
+  .rev{opacity:1;transform:none;transition:none}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+<a class="skip" href="#lista-de-espera">Ir a la lista de espera</a>
+
+<!-- ========== HERO ========== -->
+<header class="hero" id="inicio">
+  <div class="estrellas" id="estrellas" aria-hidden="true"></div>
+
+  <div class="cab">
+    <a href="https://voxastravox.com" aria-label="Vox Astra">
+      <!-- LOGO: reemplazá images/logo-vox-astra.png por tu archivo -->
+      <img src="images/logo-vox-astra.png" alt="Vox Astra" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span class="nombre" style="display:none">Vox Astra</span>
+    </a>
+  </div>
+
+  <div class="wrap">
+    <!-- Carta celeste en SVG: esfera, círculos, graduaciones y la roseta de cinco pétalos que Venus traza en su ciclo. -->
+    <svg class="carta" viewBox="0 0 400 400" role="img" aria-label="Diagrama celeste con la figura de cinco puntas que traza Venus" fill="none" stroke="currentColor" stroke-width=".7">
+      <g class="orbita">
+        <circle cx="200" cy="200" r="190"/>
+        <circle cx="200" cy="200" r="182" stroke-dasharray="1 5"/>
+        <circle cx="200" cy="200" r="160"/>
+        <polygon points="200,60 282.3,313.3 66.9,156.7 333.1,156.7 117.7,313.3" stroke-width=".9"/>
+        <circle cx="200" cy="60" r="3" fill="currentColor"/><circle cx="333.1" cy="156.7" r="3" fill="currentColor"/>
+        <circle cx="282.3" cy="313.3" r="3" fill="currentColor"/><circle cx="117.7" cy="313.3" r="3" fill="currentColor"/>
+        <circle cx="66.9" cy="156.7" r="3" fill="currentColor"/>
+      </g>
+      <circle cx="200" cy="200" r="104" stroke-dasharray="2 4"/>
+      <circle cx="200" cy="200" r="40"/>
+      <line x1="10" y1="200" x2="390" y2="200" stroke-opacity=".35"/>
+      <line x1="200" y1="10" x2="200" y2="390" stroke-opacity=".35"/>
+      <circle cx="200" cy="200" r="3.5" fill="currentColor"/>
+    </svg>
+
+    <h1>PUERTA DE VENUS</h1>
+    <!-- TEXTO: cambiá subtítulo, frase e intro acá -->
+    <p class="sub">Templo-escuela-laboratorio de Astrología Corporeizada</p>
+    <p class="frase">Una vida viva. Una obra propia. Un cuerpo habitado.</p>
+    <p class="intro">Un espacio para estudiar, practicar y encontrarnos durante todo el año zodiacal, y cultivar la capacidad de participar conscientemente en la creación de la propia vida.</p>
+    <a class="btn" href="#lista-de-espera">QUIERO ENTRAR EN LA LISTA DE ESPERA</a>
+  </div>
+</header>
+
+<main>
+<!-- ========== 2. LA INVITACIÓN ========== -->
+<section class="claro" id="invitacion">
+  <div class="narrow rev">
+    <span class="filete"></span>
+    <h2 class="centro">La invitación</h2>
+    <p>No necesitamos otra acumulación de información. Necesitamos cultivar la capacidad de estar en la vida, percibirla, relacionarnos con ella y participar conscientemente en su creación.</p>
+    <p>Puerta de Venus es un espacio de continuidad, estudio, práctica y encuentro. La creación de una vida propia no es una tarea que se ejecuta: es una relación que se cultiva.</p>
+    <p class="poema centro" style="margin-top:2rem">Un lugar al que volver para no olvidarnos de lo que es importante.</p>
+  </div>
+</section>
+
+<!-- ========== 3. REVOLUCIÓN ERÓTICA ========== -->
+<section class="vino centro" id="erotica">
+  <div class="narrow rev">
+    <h2>Una revolución erótica</h2>
+    <p class="poema" style="margin:2.5rem 0">Una vida erótica es una vida viva.</p>
+    <p>Vivir con los poros abiertos. Conservar la capacidad de dejarnos alcanzar por el mundo, asombrarnos ante lo que creíamos conocer y entregarnos a la experiencia de estar vivas, incluso cuando es difícil.</p>
+  </div>
+</section>
+
+<!-- ========== 4. EL CIELO HECHO TIERRA ========== -->
+<section id="cielo">
+  <div class="wrap dos">
+    <div class="rev">
+      <h2>El cielo hecho tierra</h2>
+      <p>La Astrología Corporeizada es el lenguaje del cielo hecho tierra: la interpretación del cosmos en sensaciones sentidas. Signos, planetas y elementos se reconocen en el cuerpo, los estados, las relaciones y la vida cotidiana.</p>
+      <p>La astrología debe caber en la vida. La vida no tiene que acomodarse a la astrología. Ahí ocurre la verdadera alquimia.</p>
+    </div>
+    <!-- IMAGEN: grabado astronómico antiguo (images/grabado-cielo.jpg). Sin imagen, queda sólo la cita. -->
+    <p class="cita rev">El cielo no es un lugar al que escapar. Es un espejo de las potencias que habitan en nuestro cuerpo.</p>
+  </div>
+</section>
+
+<!-- ========== 5. LO QUE CULTIVAMOS ========== -->
+<section class="claro" id="cultivamos">
+  <div class="wrap rev">
+    <h2>Lo que cultivamos</h2>
+    <p class="narrow" style="margin:0">Todo parte de la percepción sensible: afinar la atención para notar lo que una vida automática deja pasar. De ahí se despliega el resto.</p>
+    <ul class="capacidades">
+      <li><h3>Percepción sensible</h3>Del mundo interno, del cuerpo, de los sentidos y de lo simbólico.</li>
+      <li><h3>Discernimiento</h3>Distinguir lo que nos nutre de lo que nos apaga.</li>
+      <li><h3>Relacionalidad</h3>Crear es dialogar con el cuerpo, el cosmos, la naturaleza y los demás.</li>
+      <li><h3>Imaginación creativa</h3>Dar forma a lo que todavía no existe.</li>
+      <li><h3>Conciencia</h3>Estar presentes en lo que vivimos y en lo que elegimos.</li>
+      <li><h3>Soberanía creativa</h3>Participar de la propia vida y cuidar con amor lo que estamos creando.</li>
+    </ul>
+    <p class="poema centro">Cultivar la capacidad de crear y cuidar la vida que estamos creando.</p>
+  </div>
+</section>
+
+<!-- ========== 6. EL VIAJE ========== -->
+<section id="viaje">
+  <div class="wrap">
+    <h2 class="rev">El viaje dentro de Puerta de Venus</h2>
+    <p class="narrow rev" style="margin:0">Cada mes se trabaja un signo del zodíaco. Estas seis puertas llevan a un mismo recorrido; no hace falta hacerlas todas.</p>
+    <ol class="viaje">
+      <li class="rev"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="20" cy="20" r="15"/><circle cx="20" cy="20" r="6"/><path d="M20 5v30M5 20h30"/></svg>
+        <div><h3>Masterclass zodiacal</h3>Al comienzo de cada mes astrológico: el signo desde lo energético, lo simbólico y lo corporizado, con un momento para reconocerlo en tu propia carta.</div></li>
+      <li class="rev"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M6 32 L20 6 L34 32 Z"/><path d="M13 22h14"/></svg>
+        <div><h3>Desafío mensual</h3>Una invitación a llevar el arquetipo a la vida cotidiana, a tu manera y a tu ritmo.</div></li>
+      <li class="rev"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="20" cy="20" r="14"/><path d="M20 6a14 14 0 0 1 0 28" fill="currentColor" fill-opacity=".35"/></svg>
+        <div><h3>Templo Lunar</h3>Un ritual de Luna llena para explorar el ciclo lunar y la polaridad zodiacal del momento.</div></li>
+      <li class="rev"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><circle cx="20" cy="20" r="14" stroke-dasharray="2 3"/><circle cx="20" cy="20" r="4" fill="currentColor"/></svg>
+        <div><h3>Laboratorio Creativo</h3>Una experiencia artística de Luna nueva: escritura, collage, dibujo y exploración simbólica.</div></li>
+      <li class="rev"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M20 6c6 8 10 12 10 18a10 10 0 0 1-20 0c0-6 4-10 10-18Z"/></svg>
+        <div><h3>Círculo de Fuegos</h3>Un encuentro en vivo hacia el cierre de cada mes: llegar al cuerpo, conversar, practicar. Queda grabado.</div></li>
+      <li class="rev"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 28c8-14 24-14 32 0M10 28c6-9 14-9 20 0"/><circle cx="20" cy="14" r="2"/></svg>
+        <div><h3>El Viaje de la Creadora</h3>Una línea que atraviesa todo el año y profundiza tu relación con tu propia capacidad creadora.</div></li>
+    </ol>
+  </div>
+</section>
+
+<!-- ========== 7. UN RECORRIDO ANUAL ========== -->
+<section class="vino" id="recorrido">
+  <div class="wrap centro rev">
+    <h2>Un recorrido anual</h2>
+    <p class="narrow">La membresía acompaña el año zodiacal durante 12 meses. Quienes llegan comienzan por el Umbral, una introducción con prácticas de presencia, atención y percepción, y después se suman al mes en curso, sin ponerse al día.</p>
+    <!-- FECHAS: modificá acá -->
+    <div class="fechas">
+      <div class="fecha">Lista de espera<b>21 de diciembre de 2026</b>Solsticio</div>
+      <div class="fecha">Invitación y apertura del Umbral<b>20 de febrero de 2027</b>Envío de mails a la lista de espera</div>
+      <div class="fecha">Inicio del año zodiacal<b>20 de marzo de 2027</b>Equinoccio, el Sol entra en Aries</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 8. ¿PARA QUIÉN ES? ========== -->
+<section class="claro" id="para-quien">
+  <div class="narrow rev">
+    <h2>¿Para quién es?</h2>
+    <p>Para mujeres que desean vivir con más sensibilidad, creatividad, presencia y conciencia. Que quizá ya escriben, bailan, pintan, hacen rituales o buscan formas más sensibles de habitar la existencia, y a quienes la rutina les hace perder continuidad.</p>
+    <p>Buscan una estructura que sostenga su exploración y una comunidad con afinidad de intereses. No hace falta saber astrología ni tener experiencia artística o corporal.</p>
+  </div>
+</section>
+
+<!-- ========== 9. LA MEMBRESÍA ========== -->
+<section id="membresia">
+  <div class="wrap rev">
+    <h2 class="centro">La membresía</h2>
+    <ul class="lista narrow">
+      <li>Membresía anual: 12 meses de recorrido.</li>
+      <li>En la plataforma Skool.</li>
+      <li>Contenidos y encuentros en vivo grabados.</li>
+      <li>Ingreso continuo, sin cupo máximo.</li>
+      <li>Materiales digitales incluidos.</li>
+    </ul>
+    <!-- PRECIOS: modificá acá -->
+    <div class="precio claro" style="background:var(--marfil);padding:1.5rem;margin-top:2.5rem">
+      <div>Precio regular<b>USD 44</b>por mes</div>
+      <div>Precio de fundadoras<b>USD 33</b>por mes, para quienes estén en la lista de espera y reciban la invitación inicial</div>
+    </div>
+    <p class="narrow centro" style="font-size:1.05rem;color:var(--malva)">El precio de fundadoras se mantiene mientras la suscripción permanezca activa. Si cancelás y volvés a ingresar, se aplica el precio vigente en ese momento.</p>
+  </div>
+</section>
+
+<!-- ========== 10. PREGUNTAS FRECUENTES ========== -->
+<section class="vino" id="preguntas">
+  <div class="narrow rev">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Necesito saber astrología?</summary><p>No. No hacen falta conocimientos previos.</p></details>
+    <details><summary>¿Tengo que participar en todos los encuentros?</summary><p>No. Las experiencias son invitaciones para profundizar el recorrido. Cada una encuentra su propio ritmo.</p></details>
+    <details><summary>¿Qué pasa si no puedo asistir a un encuentro en vivo?</summary><p>Los encuentros quedan grabados.</p></details>
+    <details><summary>¿Puedo sumarme si el recorrido ya comenzó?</summary><p>Sí. El ingreso es continuo. Empezás por el Umbral y te incorporás al mes astrológico en curso.</p></details>
+    <details><summary>¿Necesito experiencia en prácticas corporales o artísticas?</summary><p>No. Cada participante se acerca desde su propia experiencia y posibilidades.</p></details>
+    <details><summary>¿Es una formación profesional en astrología?</summary><p>No. Es un espacio de estudio y experiencia para cultivar recursos y capacidades para la propia vida.</p></details>
+    <details><summary>¿Tengo que comprar materiales?</summary><p>Algunas actividades creativas piden materiales sencillos, como papel, revistas, tijeras o pegamento. Cada participante prepara los suyos.</p></details>
+  </div>
+</section>
+
+<!-- ========== 11. INVITACIÓN FINAL + FORMULARIO ========== -->
+<section class="fin centro" id="lista-de-espera">
+  <div class="narrow rev">
+    <p class="poema">No viniste a vivir una vida muerta en vida.</p>
+    <h2 style="margin-top:2rem">Lista de espera</h2>
+    <p>Dejá tus datos para recibir la invitación a Puerta de Venus y conocer las condiciones especiales de apertura para las primeras integrantes.</p>
+
+    <!-- FORMULARIO: pendiente de integración.
+         1) Plataforma de email marketing: <!-- DEFINIR PLATAFORMA -->
+         2) Pegá la URL del endpoint en WAITLIST_ENDPOINT (script al final de este archivo).
+         Mientras esté vacío, el formulario NO envía nada y lo avisa. -->
+    <form class="form" id="form-espera" novalidate>
+      <label for="nombre">Nombre</label>
+      <input id="nombre" name="nombre" type="text" autocomplete="given-name" required>
+      <label for="email">Correo electrónico</label>
+      <input id="email" name="email" type="email" autocomplete="email" required>
+      <button class="btn" type="submit">QUIERO ENTRAR EN LA LISTA DE ESPERA</button>
+      <p id="estado" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <span class="nombre">Vox Astra · Alquimizando el Ser</span>
+  Puerta de Venus
+</footer>
+
+<script>
+/* ========== CONEXIÓN DEL FORMULARIO ==========
+   <!-- INSERTAR URL O ENDPOINT DE LISTA DE ESPERA --> */
+const WAITLIST_ENDPOINT = ""; // ← pegá acá la URL cuando la tengas
+
+const form = document.getElementById('form-espera');
+const estado = document.getElementById('estado');
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (!form.checkValidity()) { estado.textContent = 'Completá tu nombre y un correo válido.'; return; }
+  if (!WAITLIST_ENDPOINT) { estado.textContent = 'Formulario todavía no conectado: no se guardó ningún dato.'; return; }
+  try {
+    const r = await fetch(WAITLIST_ENDPOINT, { method:'POST', body:new FormData(form) });
+    if (!r.ok) throw new Error();
+    estado.textContent = 'Listo, ya estás en la lista de espera.';
+    form.reset();
+  } catch { estado.textContent = 'No pudimos enviar tus datos. Probá de nuevo en un rato.'; }
+});
+
+/* ========== ESTRELLAS (pocas y lentas) ========== */
+const cont = document.getElementById('estrellas');
+for (let i = 0; i < 40; i++) {
+  const s = document.createElement('i');
+  s.style.left = Math.random()*100 + '%';
+  s.style.top = Math.random()*100 + '%';
+  s.style.animationDelay = (Math.random()*6) + 's';
+  s.style.animationDuration = (5 + Math.random()*5) + 's';
+  cont.appendChild(s);
+}
+
+/* ========== APARICIÓN SUAVE AL DESPLAZARSE ========== */
+const els = document.querySelectorAll('.rev');
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(en => en.forEach(x => { if (x.isIntersecting) { x.target.classList.add('ver'); io.unobserve(x.target); } }), { threshold:.12 });
+  els.forEach(el => io.observe(el));
+} else { els.forEach(el => el.classList.add('ver')); }
+</script>
+</body>
+</html>
