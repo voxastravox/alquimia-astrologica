@@ -874,6 +874,21 @@
     .vs-incluye { padding:36px 24px; }
     .vs-sesion { padding-top:80px; }
   }
+
+  /* Botón destacado: La Gran Obra */
+  .vs-obra-btn {
+    display:inline-flex !important; align-items:center; justify-content:center; gap:14px;
+    font-family:'Cinzel',serif !important; font-weight:500; font-size:14px !important; letter-spacing:0.28em; text-transform:uppercase;
+    color:#0a1a1f !important; text-decoration:none !important;
+    background:linear-gradient(135deg,#e0c06a 0%,#c4a44a 55%,#a88a36 100%) !important;
+    border:1px solid #f0e6c8; padding:22px 54px;
+    box-shadow:0 0 0 4px rgba(196,164,74,0.14), 0 8px 34px rgba(196,164,74,0.35);
+    transition:transform 0.3s, box-shadow 0.3s, background 0.3s; cursor:pointer;
+  }
+  .vs-obra-btn::after { content:'→'; font-size:18px; letter-spacing:0; transition:transform 0.3s; }
+  .vs-obra-btn:hover { transform:translateY(-2px); background:linear-gradient(135deg,#f0e6c8 0%,#e0c06a 100%) !important; box-shadow:0 0 0 5px rgba(196,164,74,0.22), 0 12px 44px rgba(196,164,74,0.5); }
+  .vs-obra-btn:hover::after { transform:translateX(5px); }
+  @media (max-width:600px) { .vs-obra-btn { width:100%; padding:20px 24px; font-size:13px !important; letter-spacing:0.2em; } }
 </style>
 </head>
 <body>
@@ -1048,7 +1063,7 @@
   <span class="vs-obra-eyebrow">La Gran Obra comienza después</span>
   <p class="vs-obra-frase">Nigredo, Albedo y Rubedo.<br>Tres fases de la transformación.</p>
   <p class="vs-obra-sub">Si querés seguir profundizando en tu mapa natal, o si sentís que ya conocés tu carta natal y querés ir más allá, la Gran Obra te espera.</p>
-  <a class="btn-oro" href="la-gran-obra.html">Conocer la Gran Obra</a>
+  <a class="vs-obra-btn" href="la-gran-obra.html">Conocer la Gran Obra</a>
 </section>
 
 <!-- CTA final -->
